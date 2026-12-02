@@ -1,4 +1,8 @@
 ﻿
+using System.Collections.Concurrent;
+using System.Formats.Asn1;
+using System.Globalization;
+
 Question1();
 Question2();
 Question3();
@@ -6,6 +10,10 @@ Question4();
 Question5();
 Question6();
 Question7();
+Question8();
+Question9();
+/*Question10();*/
+Question11();
 
 static void Question1()
 {
@@ -110,5 +118,61 @@ static void Question7()
     else
     {
         Console.WriteLine("You pay the regular ticket price.");
+    }
+}
+static void Question8()
+{
+    Console.Write("Enter the magic word: ");
+    string word = Console.ReadLine();
+    int attempts = 1;
+    while(word != "please")
+    {
+        Console.Write("Try again: ");
+        word = Console.ReadLine();
+        attempts++;
+    }
+    Console.WriteLine("Correct! It took you " + attempts + " attempts.");
+}
+static void Question9()
+{
+    Console.Write("Enter a positive whole number: ");
+    int number = Convert.ToInt32(Console.ReadLine());
+    int total = 0;
+    for(int i = 1; i<=number; i++)
+    {
+       total = total + i;
+    }
+    Console.WriteLine("The sum of the numbers from 1 to " + number + " is " + total + ".");
+}
+static void Question10()
+{
+    string answer = "y";
+    bool y = true;
+    bool n = false;
+    do
+    {
+    Console.Write("Enter a number: ");
+    double number = Convert.ToDouble(Console.ReadLine());
+    double doubled = Math.Pow(number, 2);
+    Console.WriteLine(number + " doubled is " + doubled + ".");
+    Console.Write("Go again? (y/n): ");
+    answer = Console.ReadLine();
+    bool cont = Convert.ToBoolean(answer);
+    }while(y);
+    Console.WriteLine("Goodbye!");
+}
+static void Question11()
+{
+    Console.Write("How many rows? ");
+    int rows = Convert.ToInt32(Console.ReadLine());
+    for(int i = 1; i <= rows; i++)
+    {
+        Console.WriteLine("");
+        int x = 0;
+        while(x < i)
+        {
+            Console.Write("*");
+            x++;
+        }
     }
 }
